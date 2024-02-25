@@ -101,11 +101,8 @@ int main() {
         //FPS
         double time = glfwGetTime();
         double deltaTime = time - lastTime;
-        if (deltaTime >= 1.0 / 120.0){
-        //120 раз в секунду
-            if (change >= 360.0) { change = 0; swp = !swp; }
-            change += 0.00005;
-        }
+        if (change >= 360.0) { change = 0; swp = !swp; }
+        change += 0.00005;
         if (deltaTime >= maxPeriod) {
             lastTime = time;
             /* Render here */
