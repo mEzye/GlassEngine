@@ -84,4 +84,8 @@
       <Filter>Файлы ресурсов</Filter>
     </Image>
   </ItemGroup>
+  <ItemGroup>
+    <Library Include="Libraries\lib\Debug\glfw3.lib" />
+    <Library Include="Libraries\lib\Release\glfw3.lib" />
+  </ItemGroup>
 </Project>

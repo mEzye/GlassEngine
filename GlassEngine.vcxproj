@@ -184,6 +184,10 @@
   <ItemGroup>
     <Image Include="assetc\Textures\pop_cat.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Library Include="Libraries\lib\Debug\glfw3.lib" />
+    <Library Include="Libraries\lib\Release\glfw3.lib" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
