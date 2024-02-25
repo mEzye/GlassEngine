@@ -124,7 +124,7 @@ int main() {
             int width, height;
             glfwGetFramebufferSize(win.GetWinPtr(), &width, &height); // отримання розміру буфера виводу
         
-            float unscale = 1;
+            float unscale = 4;
 
             width = width / unscale;
             height = height / unscale;
