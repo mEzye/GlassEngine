@@ -15,6 +15,18 @@
 #define WidthW 720
 //Висота вікна
 #define HeightW 480
+#define DEBUG
+const float unscale = 1;
+
+#ifdef DEBUG
+
+void ConsoleDebug() {
+    std::cout << "WidthW = " << WidthW << "\t HeightW = " << HeightW << "\n";
+    std::cout << "Scale WidthW = " << WidthW / unscale << '\n';
+}
+
+#endif
+
 
 std::vector<gs::Grafix::Vertex> vertices = {
     gs::Grafix::Vertex{glm::vec3(0.0f, 0.5f, 0.0f), glm::vec3(1.0f, 0.0f, 0.0f), glm::vec2(0.5f, 1.0f)},
@@ -27,6 +39,11 @@ std::vector<GLuint> indices = {
     0,1,2
 };
 int main() {
+
+#ifdef DEBUG
+    ConsoleDebug();
+#endif // DEBUG
+
     //GLFWwindow* window;
     /* Initialize the library */
     if (!glfwInit())
@@ -121,7 +138,6 @@ int main() {
             int width, height;
             glfwGetFramebufferSize(win.GetWinPtr(), &width, &height); // отримання розміру буфера виводу
         
-            float unscale = 1;
 
             width = width / unscale;
             height = height / unscale;
@@ -169,7 +185,7 @@ int main() {
 
             glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
             glBindFramebuffer(GL_READ_FRAMEBUFFER, frameBuffer);
-            glBlitFramebuffer(0, 0, width, height, 0, 0, width * unscale, height * unscale, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+            glBlitFramebuffer(0, 0, width, height, 0, 0, width * unscale, height * unscale, GL_COLOR_BUFFER_BIT, GL_LINEAR);
             /* Swap front and back buffers */
             glfwSwapBuffers(win.GetWinPtr());
             
@@ -182,15 +198,20 @@ int main() {
     EBO1.Delete();
     pop.Delete();
     });
+    bool Fpress = false;
     while (!glfwWindowShouldClose(win.GetWinPtr()))
     {
         /* Poll for and process events */
         glfwWaitEvents();
         gs::Window::PollEvents();
         if (glfwGetKey(win.GetWinPtr(), GLFW_KEY_ESCAPE) == GLFW_PRESS) win.Close();
-        if (glfwGetKey(win.GetWinPtr(), GLFW_KEY_F) == GLFW_PRESS) {
+        if (glfwGetKey(win.GetWinPtr(), GLFW_KEY_F) == GLFW_PRESS && !Fpress) {
+            Fpress = true;
             full = !full;
             win.SetResetWinFullScreen(full);
+        };
+        if (glfwGetKey(win.GetWinPtr(), GLFW_KEY_F) == GLFW_RELEASE) {
+            Fpress = false;
         };
     }
     th.join();
