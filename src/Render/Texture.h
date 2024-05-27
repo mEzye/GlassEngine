@@ -3,13 +3,13 @@
 
 namespace gs {
 	namespace Grafix {
-		class Texture
+		class TextureOldLoader
 		{
 		public:
 			GLuint ID;
 			GLuint type;
 			GLuint unit;
-			Texture(const char* image, GLenum texType, GLuint slot, GLenum format, GLenum pixelType);
+			TextureOldLoader(const char* image, GLenum texType, GLuint slot, GLenum format, GLenum pixelType);
 
 			void texUnit(Shader& shader, const char* uniform, GLuint unit);
 			void Bind();

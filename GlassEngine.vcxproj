@@ -155,6 +155,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\Render\AtlasManager.cpp" />
     <ClCompile Include="src\Render\EBO.cpp" />
     <ClCompile Include="glad.c" />
     <ClCompile Include="src\Render\Shader.cpp" />
@@ -165,8 +166,10 @@
     <ClCompile Include="src\Render\VBO.cpp" />
     <ClCompile Include="src\Render\VAO.cpp" />
     <ClCompile Include="src\Render\Texture.cpp" />
+    <ClCompile Include="src\Render\TextureManager.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\Render\AtlasManager.h" />
     <ClInclude Include="src\Render\EBO.h" />
     <ClInclude Include="src\Render\Shader.h" />
     <ClInclude Include="src\Filesys\AlpFileSys.h" />
@@ -176,6 +179,7 @@
     <ClInclude Include="src\Render\VBO.h" />
     <ClInclude Include="src\Render\VAO.h" />
     <ClInclude Include="src\Render\Texture.h" />
+    <ClInclude Include="src\Render\TextureManager.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assetc\Shaders\default.frag" />
@@ -183,6 +187,8 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="assetc\Textures\pop_cat.png" />
+    <Image Include="assetc\Textures\widepeepoHappy.png" />
+    <Image Include="C:\Users\User\Downloads\widepeepoHappy.png" />
   </ItemGroup>
   <ItemGroup>
     <Library Include="Libraries\lib\Debug\glfw3.lib" />

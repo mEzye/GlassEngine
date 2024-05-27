@@ -2,6 +2,7 @@
 #include "Include.h"
 #include "Render/VAO.h"
 #include "Render/Texture.h"
+#include "Render/TextureManager.h"
 
 /*Бібліотеки для ТЕСТОВИЙ КОД*/ 
 #include <thread>
@@ -41,6 +42,7 @@ int main() {
     // Заповнення контексту вікна
    
     bool full = false;
+    bool keyPress = false;
 
     std::thread th([&] {
         glfwMakeContextCurrent(win.GetWinPtr());
@@ -66,11 +68,25 @@ int main() {
     VBO1.Unbind();
     EBO1.Unbind();
     
+    
+    gs::Grafix::Texture::TextureManager TexManager;
 
+    gs::Grafix::Texture::TextureParametrs  TexParamRGBA(GL_TEXTURE_2D, GL_RGBA, GL_UNSIGNED_BYTE, GL_NEAREST, GL_NEAREST, GL_REPEAT,GL_REPEAT);
+    gs::Grafix::Texture::TextureParametrs  TexParamRGB(GL_TEXTURE_2D, GL_RGB, GL_UNSIGNED_BYTE, GL_NEAREST, GL_NEAREST, GL_REPEAT,GL_REPEAT);
 
+    if (!TexManager.LoadTexture("assetc/Textures/pop_cat.png", "popCat", TexParamRGBA))
+    {
+        std::cout << "^^^[ERROR!]^^^";
+    }
+    if (!TexManager.LoadTexture("assetc/Textures/widepeepoHappy.png", "wdpeepo", TexParamRGB))
+    {
+        std::cout << "^^^[ERROR!]^^^";
+    }
 
-    gs::Grafix::Texture pop("assetc/Textures/pop_cat.png", GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE);
-    pop.texUnit(shaderProgram, "tex0", 0);
+    TexManager.LinkTextureUnit(shaderProgram, "tex0", 0);
+
+    /*gs::Grafix::Texture pop("assetc/Textures/pop_cat.png", GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE);
+    pop.texUnit(shaderProgram, "tex0", 0);*/
 
     
     /* Loop until the user closes the window */
@@ -113,7 +129,7 @@ int main() {
 
             shaderProgram.Activate();
 
-            pop.Bind();
+            if (!TexManager.Bind(0, "popCat")) { win.Close(); };
             VAO1.Bind();
 
 
@@ -124,7 +140,7 @@ int main() {
             int width, height;
             glfwGetFramebufferSize(win.GetWinPtr(), &width, &height); // отримання розміру буфера виводу
         
-            float unscale = 3;
+            float unscale = 1;
 
             width = width / unscale;
             height = height / unscale;
@@ -175,7 +191,7 @@ int main() {
             glBlitFramebuffer(0, 0, width, height, 0, 0, width * unscale, height * unscale, GL_COLOR_BUFFER_BIT, GL_NEAREST);
             /* Swap front and back buffers */
             glfwSwapBuffers(win.GetWinPtr());
-            
+            TexManager.Unbind(GL_TEXTURE_2D);
         }
 
     }
@@ -183,7 +199,8 @@ int main() {
     VAO1.Delete();
     VBO1.Delete();
     EBO1.Delete();
-    pop.Delete();
+    TexManager.Delete("popCat");
+    TexManager.Delete("wdpeepo");
     });
     while (!glfwWindowShouldClose(win.GetWinPtr()))
     {
@@ -191,9 +208,13 @@ int main() {
         glfwWaitEvents();
         gs::Window::PollEvents();
         if (glfwGetKey(win.GetWinPtr(), GLFW_KEY_ESCAPE) == GLFW_PRESS) win.Close();
-        if (glfwGetKey(win.GetWinPtr(), GLFW_KEY_F) == GLFW_PRESS) {
+        if (glfwGetKey(win.GetWinPtr(), GLFW_KEY_F) == GLFW_PRESS && !keyPress) {
             full = !full;
             win.SetResetWinFullScreen(full);
+            keyPress = true;
+        }
+        else if (glfwGetKey(win.GetWinPtr(), GLFW_KEY_F) == GLFW_RELEASE && keyPress) {
+            keyPress = false;
         };
     }
     th.join();

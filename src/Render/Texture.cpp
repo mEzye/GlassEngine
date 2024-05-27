@@ -2,7 +2,7 @@
 
 namespace gs {
 	namespace Grafix {
-        Texture::Texture(const char* image, GLenum texType, GLuint slot, GLenum format, GLenum pixelType)
+        TextureOldLoader::TextureOldLoader(const char* image, GLenum texType, GLuint slot, GLenum format, GLenum pixelType)
         {
             this->type = texType;
             // Висота, ширина та кількість кольорових каналів(RGB || RGBA)
@@ -39,27 +39,27 @@ namespace gs {
             glBindTexture(texType, 0);
         }
 
-        void Texture::texUnit(Shader& shader, const char* uniform, GLuint unit)
+        void TextureOldLoader::texUnit(Shader& shader, const char* uniform, GLuint unit)
         {
-            //Створення змінної вказівника на юні-змінну в шейдері
+            //Створення змінної вказівника на юніт-змінну в шейдері
             GLuint texUni = glGetUniformLocation(shader.ID, uniform);
             //Активація шейдера
             shader.Activate();
             //Передавання текстури в шейдер
             glUniform1i(texUni, unit);
         }
-        void Texture::Bind()
+        void TextureOldLoader::Bind()
         {
             glActiveTexture(GL_TEXTURE0 + unit);
             glBindTexture(type, ID);
         }
 
-        void Texture::Unbind()
+        void TextureOldLoader::Unbind()
         {
             glBindTexture(type, 0);
         }
 
-        void Texture::Delete()
+        void TextureOldLoader::Delete()
         {
             glDeleteTextures(1, &ID);
         }

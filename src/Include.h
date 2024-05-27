@@ -6,6 +6,8 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <map>
+#include <list>
 #include <cerrno>
 #include <glm/glm.hpp>
 #include <stb/stb_image.h>

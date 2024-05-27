@@ -45,6 +45,12 @@
     <ClCompile Include="src\Render\Texture.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="src\Render\TextureManager.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Render\AtlasManager.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Util\UtiVectors.h">
@@ -74,6 +80,12 @@
     <ClInclude Include="src\Render\Texture.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="src\Render\TextureManager.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Render\AtlasManager.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="assetc\Shaders\default.vert" />
@@ -81,6 +93,12 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="assetc\Textures\pop_cat.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="C:\Users\User\Downloads\widepeepoHappy.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="assetc\Textures\widepeepoHappy.png">
       <Filter>Файлы ресурсов</Filter>
     </Image>
   </ItemGroup>
