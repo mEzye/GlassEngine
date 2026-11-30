@@ -1,9 +1,9 @@
-#include <iostream>
+п»ї#include <iostream>
 #include "Include.h"
 #include "Render/VAO.h"
 #include "Render/Texture.h"
 
-/*Бібліотеки для ТЕСТОВИЙ КОД*/ 
+/*Р‘С–Р±Р»С–РѕС‚РµРєРё РґР»СЏ РўР•РЎРўРћР’РР™ РљРћР”*/ 
 #include <thread>
 #include<glm/glm.hpp>
 #include<glm/gtc/matrix_transform.hpp>
@@ -11,9 +11,9 @@
 #include<glm/gtx/rotate_vector.hpp>
 #include<glm/gtx/vector_angle.hpp>
 
-//Ширина вікна
+//РЁРёСЂРёРЅР° РІС–РєРЅР°
 #define WidthW 720
-//Висота вікна
+//Р’РёСЃРѕС‚Р° РІС–РєРЅР°
 #define HeightW 480
 #define DEBUG
 const float unscale = 1;
@@ -30,7 +30,7 @@ void ConsoleDebug() {
 
 std::vector<gs::Grafix::Vertex> vertices = {
     gs::Grafix::Vertex{glm::vec3(0.0f, 0.5f, 0.0f), glm::vec3(1.0f, 0.0f, 0.0f), glm::vec2(0.5f, 1.0f)},
-                                              // \/ Змінено з 0,0 на 0,01
+                                              // \/ Р—РјС–РЅРµРЅРѕ Р· 0,0 РЅР° 0,01
     gs::Grafix::Vertex{glm::vec3(-0.5f, -0.5f, 0.0f), glm::vec3(0.0f, 1.0f, 1.0f), glm::vec2(0.0f, 0.0f)},
     gs::Grafix::Vertex{glm::vec3(0.5f, -0.5f, 0.0f), glm::vec3(1.0f, 0.0f, 1.0f), glm::vec2(1.0f, 0.0f)}
 };
@@ -50,22 +50,22 @@ int main() {
         return -1;
     gs::Window win(WidthW, HeightW, "Hi");
 
-    //Встановлення версії OpenGL (major,minor)
+    //Р’СЃС‚Р°РЅРѕРІР»РµРЅРЅСЏ РІРµСЂСЃС–С— OpenGL (major,minor)
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-    //Втсановлення роботи OpenGL в режимі Core(робота лише з сучасними можливостями) 
+    //Р’С‚СЃР°РЅРѕРІР»РµРЅРЅСЏ СЂРѕР±РѕС‚Рё OpenGL РІ СЂРµР¶РёРјС– Core(СЂРѕР±РѕС‚Р° Р»РёС€Рµ Р· СЃСѓС‡Р°СЃРЅРёРјРё РјРѕР¶Р»РёРІРѕСЃС‚СЏРјРё) 
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-    // Заповнення контексту вікна
+    // Р—Р°РїРѕРІРЅРµРЅРЅСЏ РєРѕРЅС‚РµРєСЃС‚Сѓ РІС–РєРЅР°
    
     bool full = false;
 
     std::thread th([&] {
         glfwMakeContextCurrent(win.GetWinPtr());
-        //Завантаження OpenGL
+        //Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ OpenGL
         gladLoadGL();
         glViewport(0, 0, WidthW, HeightW);
 
-    /*ТЕСТ ГРАФІКИ*/
+    /*РўР•РЎРў Р“Р РђР¤Р†РљР*/
 
     gs::Grafix::Shader shaderProgram("assetc/Shaders/default.vert", "assetc/Shaders/default.frag");
 
@@ -92,14 +92,14 @@ int main() {
     
     /* Loop until the user closes the window */
 
-    // область обрізання
+    // РѕР±Р»Р°СЃС‚СЊ РѕР±СЂС–Р·Р°РЅРЅСЏ
     float change = 0.0;
     //
     
     //FPS
     glfwSwapInterval(0);
     const double maxFPS = 60.0;
-    const double maxPeriod = 1.0 / maxFPS;  // приблизно ~ 16.666 мс
+    const double maxPeriod = 1.0 / maxFPS;  // РїСЂРёР±Р»РёР·РЅРѕ ~ 16.666 РјСЃ
 
     bool running = true;
     double lastTime = 0.0;
@@ -131,51 +131,51 @@ int main() {
             VAO1.Bind();
 
 
-            /*ТЕСТОВИЙ КОД*/ /*Код для зміни розміру виводу і співвіднощення сторін для вікна*/
+            /*РўР•РЎРўРћР’РР™ РљРћР”*/ /*РљРѕРґ РґР»СЏ Р·РјС–РЅРё СЂРѕР·РјС–СЂСѓ РІРёРІРѕРґСѓ С– СЃРїС–РІРІС–РґРЅРѕС‰РµРЅРЅСЏ СЃС‚РѕСЂС–РЅ РґР»СЏ РІС–РєРЅР°*/
         
 
 
             int width, height;
-            glfwGetFramebufferSize(win.GetWinPtr(), &width, &height); // отримання розміру буфера виводу
+            glfwGetFramebufferSize(win.GetWinPtr(), &width, &height); // РѕС‚СЂРёРјР°РЅРЅСЏ СЂРѕР·РјС–СЂСѓ Р±СѓС„РµСЂР° РІРёРІРѕРґСѓ
         
 
             width = width / unscale;
             height = height / unscale;
-            glViewport(0, 0, width, height); //встановлення нової області виводу
-            float k = (float)height / width; //Вирахування коефіцієнту співвідношення сторін відносно ширини x
-            // Модель
+            glViewport(0, 0, width, height); //РІСЃС‚Р°РЅРѕРІР»РµРЅРЅСЏ РЅРѕРІРѕС— РѕР±Р»Р°СЃС‚С– РІРёРІРѕРґСѓ
+            float k = (float)height / width; //Р’РёСЂР°С…СѓРІР°РЅРЅСЏ РєРѕРµС„С–С†С–С”РЅС‚Сѓ СЃРїС–РІРІС–РґРЅРѕС€РµРЅРЅСЏ СЃС‚РѕСЂС–РЅ РІС–РґРЅРѕСЃРЅРѕ С€РёСЂРёРЅРё x
+            // РњРѕРґРµР»СЊ
             glm::mat4 Model = glm::mat4(1.0f);
 
-            // Обертання
-            float angle_in_radians = glm::radians(change); // перетворення градусів в радіани
+            // РћР±РµСЂС‚Р°РЅРЅСЏ
+            float angle_in_radians = glm::radians(change); // РїРµСЂРµС‚РІРѕСЂРµРЅРЅСЏ РіСЂР°РґСѓСЃС–РІ РІ СЂР°РґС–Р°РЅРё
             glm::vec3 axis_of_rotation;
             if (swp) {
-                axis_of_rotation = glm::vec3(-1, 0, 0); // вісь обертання, наприклад (0, 1, 0)
+                axis_of_rotation = glm::vec3(-1, 0, 0); // РІС–СЃСЊ РѕР±РµСЂС‚Р°РЅРЅСЏ, РЅР°РїСЂРёРєР»Р°Рґ (0, 1, 0)
             }
             else {
                 axis_of_rotation = glm::vec3(1, 1, 1);
             }
             Model = glm::rotate(Model, angle_in_radians, axis_of_rotation);
 
-            glm::mat4 projection; //матриця  проекції
-            glm::mat4 view = glm::mat4(1.0); //матриця виду
-            view = glm::translate(view, glm::vec3(0.0, 0.0, -1.0)); //встановлення точки виду
-            projection = glm::ortho(-1.0f / k, 1.0f / k, -1.0f, 1.0f, 0.0f, 10.0f); // матриця ортогональної проекції
+            glm::mat4 projection; //РјР°С‚СЂРёС†СЏ  РїСЂРѕРµРєС†С–С—
+            glm::mat4 view = glm::mat4(1.0); //РјР°С‚СЂРёС†СЏ РІРёРґСѓ
+            view = glm::translate(view, glm::vec3(0.0, 0.0, -1.0)); //РІСЃС‚Р°РЅРѕРІР»РµРЅРЅСЏ С‚РѕС‡РєРё РІРёРґСѓ
+            projection = glm::ortho(-1.0f / k, 1.0f / k, -1.0f, 1.0f, 0.0f, 10.0f); // РјР°С‚СЂРёС†СЏ РѕСЂС‚РѕРіРѕРЅР°Р»СЊРЅРѕС— РїСЂРѕРµРєС†С–С—
             //perspective(glm::radians(45.0f), (float)WidthW / HeightW, 0.0f, 100.0f);
         
-            projection = projection * view * Model; //перемноження матриці проекції з матрицею виду
+            projection = projection * view * Model; //РїРµСЂРµРјРЅРѕР¶РµРЅРЅСЏ РјР°С‚СЂРёС†С– РїСЂРѕРµРєС†С–С— Р· РјР°С‚СЂРёС†РµСЋ РІРёРґСѓ
         
-            // Встановлення ортогональної матриці для шейдеру
+            // Р’СЃС‚Р°РЅРѕРІР»РµРЅРЅСЏ РѕСЂС‚РѕРіРѕРЅР°Р»СЊРЅРѕС— РјР°С‚СЂРёС†С– РґР»СЏ С€РµР№РґРµСЂСѓ
             glUniformMatrix4fv(glGetUniformLocation(shaderProgram.ID, "proj"), 1, GL_FALSE, glm::value_ptr(projection));
-            /*ТЕСТОВИЙ КОД*/
+            /*РўР•РЎРўРћР’РР™ РљРћР”*/
 
 
-            // Створіть Renderbuffer
+            // РЎС‚РІРѕСЂС–С‚СЊ Renderbuffer
            
             glBindRenderbuffer(GL_RENDERBUFFER, renderBuffer);
             glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA, width, height);
 
-            // Створіть Framebuffer і прив'яжіть до нього Renderbuffer
+            // РЎС‚РІРѕСЂС–С‚СЊ Framebuffer С– РїСЂРёРІ'СЏР¶С–С‚СЊ РґРѕ РЅСЊРѕРіРѕ Renderbuffer
             
             glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
             glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, renderBuffer);

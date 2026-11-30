@@ -1,51 +1,51 @@
-#include "Texture.h"
+п»ї#include "Texture.h"
 
 namespace gs {
 	namespace Grafix {
         Texture::Texture(const char* image, GLenum texType, GLuint slot, GLenum format, GLenum pixelType)
         {
             this->type = texType;
-            // Висота, ширина та кількість кольорових каналів(RGB || RGBA)
+            // Р’РёСЃРѕС‚Р°, С€РёСЂРёРЅР° С‚Р° РєС–Р»СЊРєС–СЃС‚СЊ РєРѕР»СЊРѕСЂРѕРІРёС… РєР°РЅР°Р»С–РІ(RGB || RGBA)
             int widthImg, heightImg, numColch;
             stbi_set_flip_vertically_on_load(true);
             unsigned char* bytes = stbi_load(image, &widthImg, &heightImg, &numColch, 0);
 
-            //Генерація одної текстури
+            //Р“РµРЅРµСЂР°С†С–СЏ РѕРґРЅРѕС— С‚РµРєСЃС‚СѓСЂРё
             glGenTextures(1, &ID);
-            //Активація слота текстури
+            //РђРєС‚РёРІР°С†С–СЏ СЃР»РѕС‚Р° С‚РµРєСЃС‚СѓСЂРё
             glActiveTexture(GL_TEXTURE0 + slot);
             unit = slot;
-            //Встановлення текстури для роботи
+            //Р’СЃС‚Р°РЅРѕРІР»РµРЅРЅСЏ С‚РµРєСЃС‚СѓСЂРё РґР»СЏ СЂРѕР±РѕС‚Рё
             glBindTexture(texType, ID);
 
-            //втсановлення параметрів для текстури
-            //Параметри поведінки текстури при масштабуванні (Інтерполяція)
+            //РІС‚СЃР°РЅРѕРІР»РµРЅРЅСЏ РїР°СЂР°РјРµС‚СЂС–РІ РґР»СЏ С‚РµРєСЃС‚СѓСЂРё
+            //РџР°СЂР°РјРµС‚СЂРё РїРѕРІРµРґС–РЅРєРё С‚РµРєСЃС‚СѓСЂРё РїСЂРё РјР°СЃС€С‚Р°Р±СѓРІР°РЅРЅС– (Р†РЅС‚РµСЂРїРѕР»СЏС†С–СЏ)
             glTexParameteri(texType, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
             glTexParameteri(texType, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
-            //Параметри поведінки текстури, при зміні текстурних координат (-і означає інтеджер)(Повторення)
+            //РџР°СЂР°РјРµС‚СЂРё РїРѕРІРµРґС–РЅРєРё С‚РµРєСЃС‚СѓСЂРё, РїСЂРё Р·РјС–РЅС– С‚РµРєСЃС‚СѓСЂРЅРёС… РєРѕРѕСЂРґРёРЅР°С‚ (-С– РѕР·РЅР°С‡Р°С” С–РЅС‚РµРґР¶РµСЂ)(РџРѕРІС‚РѕСЂРµРЅРЅСЏ)
             glTexParameteri(texType, GL_TEXTURE_WRAP_S, GL_REPEAT);
             glTexParameteri(texType, GL_TEXTURE_WRAP_T, GL_REPEAT);
 
             // float flatColor[] = {1.0, 1.0, 1.0, 1.0};
             //glTexParameterfv(texType, GL_TEXTURE_BORDER_COLOR, flatColor);
-            //Генерація текстури
+            //Р“РµРЅРµСЂР°С†С–СЏ С‚РµРєСЃС‚СѓСЂРё
             glTexImage2D(texType, 0, GL_RGBA, widthImg, heightImg, 0, format, pixelType, bytes);
-            //Створення різних масштабів текстури
+            //РЎС‚РІРѕСЂРµРЅРЅСЏ СЂС–Р·РЅРёС… РјР°СЃС€С‚Р°Р±С–РІ С‚РµРєСЃС‚СѓСЂРё
             glGenerateMipmap(texType);
-            //Звільнення мвсиву з загруженою картинкою
+            //Р—РІС–Р»СЊРЅРµРЅРЅСЏ РјРІСЃРёРІСѓ Р· Р·Р°РіСЂСѓР¶РµРЅРѕСЋ РєР°СЂС‚РёРЅРєРѕСЋ
             stbi_image_free(bytes);
-            //Дебінд текстури
+            //Р”РµР±С–РЅРґ С‚РµРєСЃС‚СѓСЂРё
             glBindTexture(texType, 0);
         }
 
         void Texture::texUnit(Shader& shader, const char* uniform, GLuint unit)
         {
-            //Створення змінної вказівника на юні-змінну в шейдері
+            //РЎС‚РІРѕСЂРµРЅРЅСЏ Р·РјС–РЅРЅРѕС— РІРєР°Р·С–РІРЅРёРєР° РЅР° СЋРЅС–-Р·РјС–РЅРЅСѓ РІ С€РµР№РґРµСЂС–
             GLuint texUni = glGetUniformLocation(shader.ID, uniform);
-            //Активація шейдера
+            //РђРєС‚РёРІР°С†С–СЏ С€РµР№РґРµСЂР°
             shader.Activate();
-            //Передавання текстури в шейдер
+            //РџРµСЂРµРґР°РІР°РЅРЅСЏ С‚РµРєСЃС‚СѓСЂРё РІ С€РµР№РґРµСЂ
             glUniform1i(texUni, unit);
         }
         void Texture::Bind()

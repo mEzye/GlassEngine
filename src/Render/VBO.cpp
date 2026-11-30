@@ -1,20 +1,20 @@
-#include "VBO.h"
+п»ї#include "VBO.h"
 namespace gs {
 	namespace Grafix {
 		//VBO::VBO(GLfloat* vertices, GLsizeiptr size)
 		VBO::VBO(std::vector<Vertex>& vertices)
 		{
-			//Створення Буфера вершин
+			//РЎС‚РІРѕСЂРµРЅРЅСЏ Р‘СѓС„РµСЂР° РІРµСЂС€РёРЅ
 			glGenBuffers(1, &ID);
 			glBindBuffer(GL_ARRAY_BUFFER, ID);
 
-			//Завантаження вертексів(вершин) в цей буфер              встановлення параметру для буфера
+			//Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ РІРµСЂС‚РµРєСЃС–РІ(РІРµСЂС€РёРЅ) РІ С†РµР№ Р±СѓС„РµСЂ              РІСЃС‚Р°РЅРѕРІР»РµРЅРЅСЏ РїР°СЂР°РјРµС‚СЂСѓ РґР»СЏ Р±СѓС„РµСЂР°
 			glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(Vertex), vertices.data(), GL_STATIC_DRAW);
 		}
 
 		void VBO::Bind()
 		{
-			//Встановлення поточного буфера вершин для зміни
+			//Р’СЃС‚Р°РЅРѕРІР»РµРЅРЅСЏ РїРѕС‚РѕС‡РЅРѕРіРѕ Р±СѓС„РµСЂР° РІРµСЂС€РёРЅ РґР»СЏ Р·РјС–РЅРё
 			glBindBuffer(GL_ARRAY_BUFFER, ID);
 		}
 

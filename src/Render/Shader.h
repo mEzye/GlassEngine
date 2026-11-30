@@ -1,9 +1,9 @@
-#pragma once
+ο»Ώ#pragma once
 #include <Include.h>
 
 namespace gs {
 	namespace Grafix {
-		//Κλΰρ Ψειδεπΰ
+		//ΠΠ»Π°Ρ Π¨ΠµΠΉΠ΄ΠµΡ€Π°
 		class Shader
 		{
 		public:

@@ -1,4 +1,4 @@
-#include "Shader.h"
+п»ї#include "Shader.h"
 namespace gs {
     namespace Grafix {
         Shader::Shader(const char* vertexFile, const char* fragmentFile)
@@ -9,32 +9,32 @@ namespace gs {
             const char* vertexSource = vertexCode.c_str();
             const char* fragmentSource = fragmentCode.c_str();
 
-            //Створення посилання на шейдер
+            //РЎС‚РІРѕСЂРµРЅРЅСЏ РїРѕСЃРёР»Р°РЅРЅСЏ РЅР° С€РµР№РґРµСЂ
             GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
-            //Встановлення вихідного коду для шейдера(
-            //Посилання на шейдер кількість рядків шейдера і посилання на нього
+            //Р’СЃС‚Р°РЅРѕРІР»РµРЅРЅСЏ РІРёС…С–РґРЅРѕРіРѕ РєРѕРґСѓ РґР»СЏ С€РµР№РґРµСЂР°(
+            //РџРѕСЃРёР»Р°РЅРЅСЏ РЅР° С€РµР№РґРµСЂ РєС–Р»СЊРєС–СЃС‚СЊ СЂСЏРґРєС–РІ С€РµР№РґРµСЂР° С– РїРѕСЃРёР»Р°РЅРЅСЏ РЅР° РЅСЊРѕРіРѕ
             glShaderSource(vertexShader, 1, &vertexSource, NULL);
-            //Компіляція
+            //РљРѕРјРїС–Р»СЏС†С–СЏ
             glCompileShader(vertexShader);
             compileErrors(vertexShader, "VERTEX");
 
-            //Теж саме для фрагментного шейдера
+            //РўРµР¶ СЃР°РјРµ РґР»СЏ С„СЂР°РіРјРµРЅС‚РЅРѕРіРѕ С€РµР№РґРµСЂР°
             GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
             glShaderSource(fragmentShader, 1, &fragmentSource, NULL);
             glCompileShader(fragmentShader);
             compileErrors(fragmentShader, "FRAGMENT");
 
-            //Створення посилання для програми
+            //РЎС‚РІРѕСЂРµРЅРЅСЏ РїРѕСЃРёР»Р°РЅРЅСЏ РґР»СЏ РїСЂРѕРіСЂР°РјРё
             ID = glCreateProgram();
 
-            //Добавлення шейдера в шейдерну програму
+            //Р”РѕР±Р°РІР»РµРЅРЅСЏ С€РµР№РґРµСЂР° РІ С€РµР№РґРµСЂРЅСѓ РїСЂРѕРіСЂР°РјСѓ
             glAttachShader(ID, vertexShader);
             glAttachShader(ID, fragmentShader);
-            //Лінкування і збірка шейдерної програми
+            //Р›С–РЅРєСѓРІР°РЅРЅСЏ С– Р·Р±С–СЂРєР° С€РµР№РґРµСЂРЅРѕС— РїСЂРѕРіСЂР°РјРё
             glLinkProgram(ID);
             compileErrors(ID, "PROGRAM");
 
-            //Видалення шейдерів, тому що вони вже находяться в програмі
+            //Р’РёРґР°Р»РµРЅРЅСЏ С€РµР№РґРµСЂС–РІ, С‚РѕРјСѓ С‰Рѕ РІРѕРЅРё РІР¶Рµ РЅР°С…РѕРґСЏС‚СЊСЃСЏ РІ РїСЂРѕРіСЂР°РјС–
             glDeleteShader(vertexShader);
             glDeleteShader(fragmentShader);
         }

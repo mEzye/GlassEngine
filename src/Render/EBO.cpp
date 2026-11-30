@@ -1,19 +1,19 @@
-#include "EBO.h"
+п»ї#include "EBO.h"
 namespace gs {
 	namespace Grafix {
 		EBO::EBO(std::vector<GLuint>& indices)
 		{
-			//Створення Буфера вершин
+			//РЎС‚РІРѕСЂРµРЅРЅСЏ Р‘СѓС„РµСЂР° РІРµСЂС€РёРЅ
 			glGenBuffers(1, &ID);
 			glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ID);
 
-			//Завантаження вертексів(вершин) в цей буфер              встановлення параметру для буфера
+			//Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ РІРµСЂС‚РµРєСЃС–РІ(РІРµСЂС€РёРЅ) РІ С†РµР№ Р±СѓС„РµСЂ              РІСЃС‚Р°РЅРѕРІР»РµРЅРЅСЏ РїР°СЂР°РјРµС‚СЂСѓ РґР»СЏ Р±СѓС„РµСЂР°
 			glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(GLuint), indices.data(), GL_STATIC_DRAW);
 		}
 
 		void EBO::Bind()
 		{
-			//Встановлення поточного буфера вершин для зміни
+			//Р’СЃС‚Р°РЅРѕРІР»РµРЅРЅСЏ РїРѕС‚РѕС‡РЅРѕРіРѕ Р±СѓС„РµСЂР° РІРµСЂС€РёРЅ РґР»СЏ Р·РјС–РЅРё
 			glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ID);
 		}
 
